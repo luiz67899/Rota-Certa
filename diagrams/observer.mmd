@@ -1,0 +1,14 @@
+classDiagram
+    class OrderEvents {
+        +subscribe(subscriber)
+        +publish(order)
+    }
+    class Subscriber {
+        <<interface>>
+        +update(order)
+    }
+    class AuditLog
+    class DispatchNotice
+    OrderEvents o--> Subscriber
+    Subscriber <|.. AuditLog
+    Subscriber <|.. DispatchNotice

@@ -1,0 +1,8 @@
+C4Container
+    Person(operator, "Operador")
+    System_Boundary(system, "RotaCerta") {
+        Container(cli, "Aplicação CLI", "Python", "Casos de uso e regras")
+        ContainerDb(db, "Banco local", "SQLite", "Produtos e pedidos")
+    }
+    Rel(operator, cli, "Executa comandos", "chamada")
+    Rel(cli, db, "Lê e grava", "arquivo / SQL")

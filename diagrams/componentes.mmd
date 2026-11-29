@@ -1,0 +1,14 @@
+C4Component
+    Container_Boundary(app, "Aplicação CLI") {
+        Component(cli, "CLI", "Python", "Entrada e composição")
+        Component(service, "Checkout", "Python", "Confirmação")
+        Component(domain, "Domínio e fretes", "Python", "Entidades e tarifas")
+        Component(store, "SQLiteStore", "Python", "Persistência")
+        Component(events, "OrderEvents", "Python", "Notificações")
+    }
+    ContainerDb(db, "Banco local", "SQLite")
+    Rel(cli, service, "Solicita pedido", "chamada")
+    Rel(service, domain, "Calcula total", "chamada")
+    Rel(service, store, "Consulta e confirma", "chamada")
+    Rel(service, events, "Publica pedido", "evento síncrono")
+    Rel(store, db, "Executa SQL", "arquivo")

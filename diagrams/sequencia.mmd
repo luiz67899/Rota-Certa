@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor O as Operador
+    participant C as CLI
+    participant S as Checkout
+    participant D as SQLiteStore
+    participant E as OrderEvents
+    O->>C: order CX01 2 10 standard
+    C->>S: place(request, freight)
+    S->>D: get(sku)
+    D-->>S: Product
+    alt Estoque suficiente
+        S->>S: calcula frete e total
+        S->>D: confirm(order)
+        D->>D: UPDATE + INSERT em transação
+        alt Gravação bem-sucedida
+            D-->>S: commit
+            S->>E: publish(order)
+            E->>E: notifica assinantes
+            S-->>C: Order
+            C-->>O: pedido confirmado
+        else Falha de gravação
+            D-->>S: rollback e erro
+            S-->>C: erro
+            C-->>O: mensagem de erro
+        end
+    else Estoque insuficiente
+        S-->>C: OrderError
+        C-->>O: mensagem de erro
+    end
