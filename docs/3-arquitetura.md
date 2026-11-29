@@ -2,16 +2,18 @@
 
 ## Plano macro
 
-Monolito modular executado em um único processo, conforme [ADR 0001](../adrs/0001-monolito.md). Adotar esse estilo faz sentido quando um grupo pequeno mantém fluxos relacionados e não precisa de implantação independente. Evitar quando módulos precisam escalar ou falhar isoladamente. O custo real é que a implantação e a disponibilidade são compartilhadas e as fronteiras dependem de disciplina no código.
+O sistema é um monolito executado em um único processo, com módulos por responsabilidade, conforme [ADR 0001](../adrs/0001-monolito.md). Abreu (2026, seções 6.5–6.7, p. 50–51) aponta equipes pequenas e consistência imediata como razões para manter uma unidade de implantação. O RotaCerta precisa confirmar o pedido e baixar o estoque na mesma transação. A solução seria menos indicada se os módulos precisassem de escala ou disponibilidade distintas. O custo é compartilhar implantação e falhas, além de manter os contratos internos.
+
+No sentido estrito do capítulo 6, faltam fronteiras de negócio verificadas automaticamente; a implementação atual está mais próxima de um monolito em camadas (capítulo 5), organizado internamente por portas e adaptadores.
 
 Alternativas descartadas:
 
-- Microsserviços: exigiriam comunicação entre processos e tratamento de falhas distribuídas para um fluxo que precisa de consistência local.
-- Serverless: simplificaria a manutenção de servidores, mas exigiria serviços externos para persistência compartilhada e implantação, sem benefício demonstrado neste escopo.
+- Microsserviços (Abreu, 2026, capítulo 9): exigiriam comunicação entre processos e tratamento de falhas distribuídas para um fluxo que precisa de consistência local.
+- Serverless (Abreu, 2026, capítulo 12): simplificaria a manutenção de servidores, mas exigiria serviços externos para persistência compartilhada e implantação, sem benefício demonstrado neste escopo.
 
 ## Plano interno
 
-Organização inspirada em portas e adaptadores. O domínio define entidades e contratos; Checkout coordena o caso de uso; SQLiteStore implementa a persistência. A CLI instancia as dependências. Eventos e fretes são módulos separados.
+Organização inspirada em portas e adaptadores. O domínio define entidades e contratos; Checkout coordena o caso de uso; SQLiteStore implementa a persistência. A CLI instancia as dependências. Eventos e fretes são módulos separados. A escolha segue o capítulo 7 de Abreu (2026): as regras do pedido têm vida própria em relação à CLI e ao SQLite, ao custo de contratos e mapeamentos explícitos (seções 7.5–7.7). Os ADRs seguem os campos definidos na seção 4.2; os diagramas abaixo seguem o modelo C4 da seção 3.5.
 
 
 ```mermaid

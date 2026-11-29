@@ -1,6 +1,6 @@
 # 7. Padrão transversal — observabilidade
 
-A aplicação registra logs estruturados em JSON de confirmação e expedição pendente. O identificador do pedido correlaciona os dois registros. Isso ajuda a investigar uma venda e distinguir confirmação de aviso de expedição.
+Abreu (2026, seção 18.5, p. 153–154) relaciona observabilidade a registros estruturados e à correlação de eventos. A aplicação registra logs estruturados em JSON de confirmação e expedição pendente. O identificador do pedido correlaciona os dois registros. Isso ajuda a investigar uma venda e distinguir confirmação de aviso de expedição.
 
 [rotacerta/events.py — linhas 29 a 53](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/events.py#L29-L53)
 
