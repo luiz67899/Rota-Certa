@@ -2,10 +2,6 @@
 
 Sistema de pedidos para pequenas lojas com controle de estoque e cálculo de frete. Os valores são representados em centavos e as tarifas são ilustrativas.
 
-## Integrantes
-
-Preencher com os nomes e RAs do grupo.
-
 ## Executar
 
 Requer Python 3.11 ou superior. Na raiz:
