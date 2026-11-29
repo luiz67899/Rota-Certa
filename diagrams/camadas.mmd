@@ -1,0 +1,9 @@
+flowchart TD
+    CLI["Entrada: __main__.py"] --> APP["Aplicação: service.py"]
+    CLI --> INF["Infraestrutura: storage.py"]
+    CLI --> F["Tarifas: freight.py"]
+    APP --> DOM["Domínio e portas: domain.py"]
+    APP --> EVENTS["Eventos: events.py"]
+    INF --> DOM
+    F --> DOM
+    EVENTS --> DOM

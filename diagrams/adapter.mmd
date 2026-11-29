@@ -1,0 +1,19 @@
+classDiagram
+    class ProductReader {
+        <<interface>>
+        +get(sku) Product
+    }
+    class OrderWriter {
+        <<interface>>
+        +confirm(order)
+    }
+    class SQLiteStore {
+        +get(sku) Product
+        +confirm(order)
+    }
+    class Connection {
+        +execute(sql, params)
+    }
+    ProductReader <|.. SQLiteStore
+    OrderWriter <|.. SQLiteStore
+    SQLiteStore --> Connection
