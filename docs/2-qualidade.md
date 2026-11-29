@@ -1,9 +1,11 @@
 # 2. Atributos de qualidade
 
+Abreu (2026, seções 2.3 e 2.4, p. 13–14) recomenda associar cada atributo a uma medida verificável e explicitar o custo das escolhas. A tabela usa as características da ISO/IEC 25010:2023; a modificabilidade e a testabilidade, destacadas no livro, aparecem nas estratégias de frete e nos testes locais.
+
 | Atributo (ISO/IEC 25010:2023) | Motivo | Decisão | Medida observável |
 |---|---|---|---|
-| Adequação funcional | Uma venda não pode gerar total incorreto nem estoque negativo. | [ADR 0002](../adrs/0002-sqlite.md) | Testes de cálculo, estoque e reversão passam. |
-| Manutenibilidade | Tarifas podem mudar sem afetar a confirmação. | [ADR 0003](../adrs/0003-portas.md), [ADR 0005](../adrs/0005-frete.md) | Nova estratégia pode ser usada sem editar Checkout. |
+| Adequação funcional | Uma venda não pode gerar total incorreto nem estoque negativo. | [ADR 0002](../adrs/0002-sqlite.md) | Sete testes locais, sem serviço externo, incluindo cálculo, estoque e reversão. |
+| Manutenibilidade | Tarifas podem mudar sem afetar a confirmação. | [ADR 0003](../adrs/0003-portas.md), [ADR 0005](../adrs/0005-frete.md) | Uma mudança de tarifa existente toca apenas o módulo de frete; uma nova modalidade também requer registro na CLI. |
 | Confiabilidade | A gravação do pedido e a baixa devem ocorrer juntas. | [ADR 0002](../adrs/0002-sqlite.md) | Falha de INSERT mantém estoque e pedidos anteriores. |
 
 Esses atributos têm prioridade sobre escalabilidade horizontal porque a versão atende uma operação pequena e local. O trade-off é aceitar concorrência de escrita limitada no SQLite para reduzir infraestrutura e manter consistência.
