@@ -1,6 +1,6 @@
 # ADR 0005 — Estratégias de frete
 
-**Status:** proposto; implementação disponível no PR #1.
+**Status:** aceito; implementado no PR #1.
 
 ## Contexto
 Entrega padrão, expressa e retirada têm regras diferentes.
@@ -18,7 +18,7 @@ Condicional único: cresceria com novas modalidades. Tabela fixa: não comporta 
 ## Implementação
 PR de implementação: [#1](https://github.com/luiz67899/Rota-Certa/pull/1).
 
-[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/freight.py#L4-L16)
+[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/freight.py#L4-L16)
 
 ```python
 class StandardFreight:

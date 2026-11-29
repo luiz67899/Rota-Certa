@@ -4,7 +4,7 @@
 
 Checkout coordena a venda. A persistência fica em SQLiteStore e o cálculo das tarifas fica nas estratégias. Uma alteração em SQL não exige editar Checkout.
 
-[rotacerta/service.py — linhas 11 a 18](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/service.py#L11-L18)
+[rotacerta/service.py — linhas 11 a 18](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/service.py#L11-L18)
 
 ```python
 def place(self, request: Request, freight: Freight) -> Order:
@@ -21,7 +21,7 @@ def place(self, request: Request, freight: Freight) -> Order:
 
 Checkout recebe uma estratégia. Uma nova modalidade exige implementação de quote e registro na CLI, não mudança no caso de uso.
 
-[rotacerta/domain.py — linhas 47 a 48](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/domain.py#L47-L48)
+[rotacerta/domain.py — linhas 47 a 48](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/domain.py#L47-L48)
 
 ```python
 class Freight(Protocol):
@@ -32,7 +32,7 @@ class Freight(Protocol):
 
 As três estratégias aceitam o mesmo Request válido e retornam frete não negativo em centavos, sem mudar as condições de entrada. O teste de estratégias exercita o contrato comum.
 
-[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/freight.py#L4-L16)
+[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/freight.py#L4-L16)
 
 ```python
 class StandardFreight:
@@ -54,7 +54,7 @@ class PickupFreight:
 
 Leitura de produto e confirmação do pedido têm contratos distintos. Um consumidor que apenas consulta produtos não precisa implementar confirmação.
 
-[rotacerta/domain.py — linhas 51 a 56](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/domain.py#L51-L56)
+[rotacerta/domain.py — linhas 51 a 56](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/domain.py#L51-L56)
 
 ```python
 class ProductReader(Protocol):
@@ -69,7 +69,7 @@ class OrderWriter(Protocol):
 
 O caso de uso conhece portas de domínio, não sqlite3. A composição escolhe a implementação concreta.
 
-[rotacerta/service.py — linhas 6 a 9](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/service.py#L6-L9)
+[rotacerta/service.py — linhas 6 a 9](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/service.py#L6-L9)
 
 ```python
 def __init__(self, products: ProductReader, orders: OrderWriter, events: OrderEvents):

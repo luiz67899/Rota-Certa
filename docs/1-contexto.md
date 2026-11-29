@@ -8,7 +8,7 @@ O projeto é novo. Não inclui pagamentos, autenticação, integração com tran
 
 Fluxo principal:
 
-[rotacerta/service.py — linhas 11 a 18](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/service.py#L11-L18)
+[rotacerta/service.py — linhas 11 a 18](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/service.py#L11-L18)
 
 ```python
 def place(self, request: Request, freight: Freight) -> Order:

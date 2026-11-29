@@ -1,6 +1,6 @@
 # ADR 0006 — Notificações por evento local
 
-**Status:** proposto; implementação disponível no PR #1.
+**Status:** aceito; implementado no PR #1.
 
 ## Contexto
 Confirmação, auditoria e expedição têm motivos de mudança diferentes.
@@ -18,7 +18,7 @@ Chamadas diretas: acoplamento. Broker externo: infraestrutura e complexidade.
 ## Implementação
 PR de implementação: [#1](https://github.com/luiz67899/Rota-Certa/pull/1).
 
-[rotacerta/events.py — linhas 14 a 26](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/events.py#L14-L26)
+[rotacerta/events.py — linhas 14 a 26](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/events.py#L14-L26)
 
 ```python
 class OrderEvents:

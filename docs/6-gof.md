@@ -4,7 +4,7 @@
 
 O cálculo muda conforme o tipo de entrega. Em vez de espalhar condicionais na confirmação, Checkout recebe o algoritmo escolhido pela CLI.
 
-[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/freight.py#L4-L16)
+[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/freight.py#L4-L16)
 
 ```python
 class StandardFreight:
@@ -48,7 +48,7 @@ Benefício: tarifas independentes. Custo: mais classes e um ponto de registro da
 
 O domínio trabalha com Product e Order, enquanto sqlite3 retorna tuplas e executa comandos SQL. SQLiteStore adapta essa interface às portas de leitura e gravação.
 
-[rotacerta/storage.py — linhas 29 a 35](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/storage.py#L29-L35)
+[rotacerta/storage.py — linhas 29 a 35](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/storage.py#L29-L35)
 
 ```python
 def get(self, sku: str) -> Product:
@@ -90,7 +90,7 @@ Benefício: o caso de uso não conhece SQL nem tuplas. Custo: conversão e manut
 
 A confirmação precisa registrar a venda e comunicar expedição pendente sem colocar essas duas tarefas em Checkout. Os assinantes recebem o pedido após a gravação.
 
-[rotacerta/events.py — linhas 14 a 26](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/events.py#L14-L26)
+[rotacerta/events.py — linhas 14 a 26](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/events.py#L14-L26)
 
 ```python
 class OrderEvents:

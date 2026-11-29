@@ -2,7 +2,7 @@
 
 A aplicação registra logs estruturados em JSON de confirmação e expedição pendente. O identificador do pedido correlaciona os dois registros. Isso ajuda a investigar uma venda e distinguir confirmação de aviso de expedição.
 
-[rotacerta/events.py — linhas 29 a 53](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/events.py#L29-L53)
+[rotacerta/events.py — linhas 29 a 53](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/events.py#L29-L53)
 
 ```python
 class AuditLog:
@@ -34,7 +34,7 @@ class DispatchNotice:
 
 O aviso não representa despacho real. Os registros são enviados à saída de logs do processo e não constituem uma auditoria durável. A gravação no SQLite ocorre antes da publicação.
 
-[rotacerta/service.py — linhas 16 a 18](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/service.py#L16-L18)
+[rotacerta/service.py — linhas 16 a 18](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/service.py#L16-L18)
 
 ```python
 self.orders.confirm(order)

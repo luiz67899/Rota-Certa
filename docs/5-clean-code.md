@@ -4,7 +4,7 @@
 
 `quantity`, `distance_km` e `price_cents` informam significado e unidade. Request concentra os dados de entrada, evitando vários parâmetros soltos; Order.create concentra o cálculo comum.
 
-[rotacerta/domain.py — linhas 37 a 44](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/domain.py#L37-L44)
+[rotacerta/domain.py — linhas 37 a 44](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/domain.py#L37-L44)
 
 ```python
 def create(cls, product: Product, request: Request, freight: int):
@@ -21,7 +21,7 @@ def create(cls, product: Product, request: Request, freight: int):
 
 As estratégias calculam apenas o frete; o total do pedido é calculado uma vez em Order.create. A função place tem uma responsabilidade e recebe contratos pequenos. Isso evita os riscos de Long Parameter List e Duplicate Code identificados no catálogo de code smells. Não houve refatoração histórica comprovada.
 
-[rotacerta/service.py — linhas 11 a 18](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/service.py#L11-L18)
+[rotacerta/service.py — linhas 11 a 18](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/service.py#L11-L18)
 
 ```python
 def place(self, request: Request, freight: Freight) -> Order:
@@ -38,7 +38,7 @@ def place(self, request: Request, freight: Freight) -> Order:
 
 O comentário na atualização de estoque explica por que a condição é repetida no SQL: outra venda pode ocorrer entre leitura e confirmação. Erros de domínio são explícitos.
 
-[rotacerta/storage.py — linhas 39 a 45](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/storage.py#L39-L45)
+[rotacerta/storage.py — linhas 39 a 45](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/storage.py#L39-L45)
 
 ```python
 # A condição também protege contra vendas concorrentes.
@@ -52,7 +52,7 @@ if result.rowcount != 1:
 
 A interface captura erros de negócio e banco e retorna código de saída 1.
 
-[rotacerta/__main__.py — linhas 61 a 63](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/__main__.py#L61-L63)
+[rotacerta/__main__.py — linhas 61 a 63](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/__main__.py#L61-L63)
 
 ```python
 except (OrderError, sqlite3.Error) as exc:

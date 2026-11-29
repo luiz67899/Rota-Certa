@@ -30,7 +30,7 @@ flowchart TD
 
 ### Composição
 
-[rotacerta/__main__.py — linhas 46 a 51](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/__main__.py#L46-L51)
+[rotacerta/__main__.py — linhas 46 a 51](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/__main__.py#L46-L51)
 
 ```python
 events = OrderEvents()

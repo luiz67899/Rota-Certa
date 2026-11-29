@@ -1,6 +1,6 @@
 # ADR 0002 — Persistência SQLite
 
-**Status:** proposto; implementação disponível no PR #1.
+**Status:** aceito; implementado no PR #1.
 
 ## Contexto
 A baixa e o pedido precisam ser gravados juntos.
@@ -18,7 +18,7 @@ JSON: difícil garantir atomicidade. PostgreSQL: exige serviço adicional.
 ## Implementação
 PR de implementação: [#1](https://github.com/luiz67899/Rota-Certa/pull/1).
 
-[rotacerta/storage.py — linhas 37 a 49](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/storage.py#L37-L49)
+[rotacerta/storage.py — linhas 37 a 49](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/storage.py#L37-L49)
 
 ```python
 def confirm(self, order: Order) -> None:

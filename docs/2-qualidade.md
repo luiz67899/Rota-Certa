@@ -10,7 +10,7 @@ Esses atributos têm prioridade sobre escalabilidade horizontal porque a versão
 
 ### Evidência da gravação atômica
 
-[rotacerta/storage.py — linhas 37 a 49](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/storage.py#L37-L49)
+[rotacerta/storage.py — linhas 37 a 49](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/storage.py#L37-L49)
 
 ```python
 def confirm(self, order: Order) -> None:
@@ -32,7 +32,7 @@ O teste `test_atomic_rollback` em [tests/test_checkout.py](../tests/test_checkou
 
 ### Evidência da alteração de tarifa
 
-[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/77e023cb4cbfbb90f23d516ef2161f74160cbf77/rotacerta/freight.py#L4-L16)
+[rotacerta/freight.py — linhas 4 a 16](https://github.com/luiz67899/Rota-Certa/blob/4144c61713002deda6bd59e03c5267bbbad5dbd3/rotacerta/freight.py#L4-L16)
 
 ```python
 class StandardFreight:
