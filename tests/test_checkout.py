@@ -85,6 +85,10 @@ class CheckoutTests(unittest.TestCase):
         with self.assertRaises(OrderError):
             Request("", 1, 10)
 
+    def test_whitespace_sku(self):
+        with self.assertRaises(OrderError):
+            Request("   ", 1, 10)
+
     def test_exact_stock_quantity(self):
         order = self.checkout.place(
             Request("CX01", 100, 0),

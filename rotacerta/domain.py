@@ -21,7 +21,7 @@ class Request:
     distance_km: int
 
     def __post_init__(self):
-        if not self.sku or self.quantity <= 0 or self.distance_km < 0:
+        if not self.sku.strip() or self.quantity <= 0 or self.distance_km < 0:
             raise OrderError("SKU, quantidade ou distância inválida.")
 
 
