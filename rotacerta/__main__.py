@@ -31,7 +31,10 @@ def parser():
     order.add_argument("quantity", type=int)
     order.add_argument("distance", type=int)
     order.add_argument("freight", choices=FREIGHTS)
-    quote = commands.add_parser("quote", help="Simula os valores de frete disponíveis", )
+    quote = commands.add_parser(
+        "quote",
+        help="Simula os valores de frete disponíveis",
+    )
     quote.add_argument("sku")
     quote.add_argument("quantity", type=int)
     quote.add_argument("distance", type=int)
@@ -52,12 +55,9 @@ def run(args, store: SQLiteStore):
             args.quantity,
             args.distance,
         )
-    
-        quotes = {
-            name: strategy().quote(request)
-            for name, strategy in FREIGHTS.items()
-        }
-    
+
+        quotes = {name: strategy().quote(request) for name, strategy in FREIGHTS.items()}
+
         print(json.dumps(quotes))
     else:
         events = OrderEvents()
