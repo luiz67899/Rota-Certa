@@ -31,6 +31,10 @@ def parser():
     order.add_argument("quantity", type=int)
     order.add_argument("distance", type=int)
     order.add_argument("freight", choices=FREIGHTS)
+    quote = commands.add_parser("quote", help="Simula os valores de frete disponíveis", )
+    quote.add_argument("sku")
+    quote.add_argument("quantity", type=int)
+    quote.add_argument("distance", type=int)
     return root
 
 
@@ -42,6 +46,19 @@ def run(args, store: SQLiteStore):
         print(json.dumps(asdict(store.get(args.sku))))
     elif args.command == "orders":
         print(json.dumps([asdict(order) for order in store.list_orders()]))
+    elif args.command == "quote":
+        request = Request(
+            args.sku,
+            args.quantity,
+            args.distance,
+        )
+    
+        quotes = {
+            name: strategy().quote(request)
+            for name, strategy in FREIGHTS.items()
+        }
+    
+        print(json.dumps(quotes))
     else:
         events = OrderEvents()
         events.subscribe(AuditLog())
