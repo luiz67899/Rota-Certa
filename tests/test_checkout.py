@@ -73,6 +73,55 @@ class CheckoutTests(unittest.TestCase):
             self.store.confirm(order)
         self.assertEqual(self.store.get("CX01").stock, 100)
 
+    def test_negative_quantity(self):
+        with self.assertRaises(OrderError):
+            Request("CX01", -1, 10)
+
+    def test_negative_distance(self):
+        with self.assertRaises(OrderError):
+            Request("CX01", 1, -1)
+
+    def test_empty_sku(self):
+        with self.assertRaises(OrderError):
+            Request("", 1, 10)
+
+    def test_exact_stock_quantity(self):
+        order = self.checkout.place(
+            Request("CX01", 100, 0),
+            PickupFreight(),
+        )
+
+        self.assertEqual(self.store.get("CX01").stock, 0)
+        self.assertEqual(order.quantity, 100)
+        self.assertEqual(order.total_cents, 250000)
+
+    def test_consecutive_orders(self):
+        first = self.checkout.place(
+            Request("CX01", 10, 0),
+            PickupFreight(),
+        )
+
+        second = self.checkout.place(
+            Request("CX01", 20, 0),
+            PickupFreight(),
+        )
+
+        self.assertEqual(self.store.get("CX01").stock, 70)
+        self.assertEqual(self.store.list_orders(), [first, second])
+        self.assertNotEqual(first.id, second.id)
+        self.assertEqual(self.recorder.orders, [first, second])
+
+    def test_initialize_preserves_existing_data(self):
+        order = self.checkout.place(
+            Request("CX01", 10, 0),
+            PickupFreight(),
+        )
+
+        self.store.initialize()
+
+        self.assertEqual(self.store.get("CX01").stock, 90)
+        self.assertEqual(self.store.list_orders(), [order])
+
 
 if __name__ == "__main__":
     unittest.main()
